@@ -1,7 +1,17 @@
 import LibraryClientUtility from '@thzero/library_client/utility/index.js';
+import LibraryCommonUtility from '@thzero/library_common/utility/index.js';
 
 // @ts-ignore
 import {} from '@thzero/library_common/utility/string.js';
+
+function sameOrigin(url) {
+	try {
+		return new URL(url, window.location.origin).origin === window.location.origin;
+	}
+	catch {
+		return false;
+	}
+}
 
 // eslint-disable-next-line
 async function start(app, storeRequest, bootFiles, starter, options) {
@@ -55,7 +65,7 @@ async function start(app, storeRequest, bootFiles, starter, options) {
 				}
 			}
 			catch (err) {
-				if (err && err.url) {
+				if (err && err.url && sameOrigin(err.url)) {
 					window.location.href = err.url;
 					return;
 				}
@@ -93,7 +103,7 @@ async function start(app, storeRequest, bootFiles, starter, options) {
 			});
 	}
 	catch (err) {
-		if (err && err.url) {
+		if (err && err.url && sameOrigin(err.url)) {
 			window.location.href = err.url;
 			return;
 		}
